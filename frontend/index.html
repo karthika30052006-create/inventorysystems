@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory</title>
+</head>
+<body>
+
+<h2>Add Product</h2>
+<input id="id" placeholder="ID">
+<input id="name" placeholder="Name">
+<input id="qty" placeholder="Quantity">
+<input id="price" placeholder="Price">
+<button onclick="addProduct()">Add</button>
+
+<h2>View Products</h2>
+<button onclick="viewProducts()">View</button>
+<ul id="list"></ul>
+
+<script>
+function addProduct() {
+    fetch('http://127.0.0.1:5000/add', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            id: document.getElementById('id').value,
+            name: document.getElementById('name').value,
+            quantity: document.getElementById('qty').value,
+            price: document.getElementById('price').value
+        })
+    }).then(res => alert("Added"));
+}
+
+function viewProducts() {
+    fetch('http://127.0.0.1:5000/view')
+    .then(res => res.json())
+    .then(data => {
+        let list = document.getElementById('list');
+        list.innerHTML = "";
+        data.forEach(p => {
+            list.innerHTML += `<li>${p}</li>`;
+        });
+    });
+}
+</script>
+
+</body>
+</html>
